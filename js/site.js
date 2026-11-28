@@ -120,8 +120,8 @@
   /* ---------------- shared bits ---------------- */
   function cardHTML(cat, href) {
     const sw = cat.pigment ? cat.pigment[0] : "#b9ab96";
-    return `<a class="card" href="${href}" data-tag="${esc(cat.tag || cat.slug)}" style="--sw:${sw}">
-      <div class="art"><div class="blob"></div></div>
+    return `<a class="card" href="${href}" data-tag="${esc(cat.tag || cat.slug)}"${cat.cover ? " data-cover" : ""} style="--sw:${sw}">
+      <div class="art">${cat.cover ? `<img src="${esc(cat.cover)}" alt="">` : `<div class="blob"></div>`}</div>
       <div class="meta"><b>${esc(cat.title)}</b><small data-count></small></div></a>`;
   }
   function fillCovers(root) {
@@ -130,7 +130,7 @@
         const small = $("[data-count]", card);
         if (!list) { if (card.closest("[data-photocards]")) small.textContent = ""; return; }
         small.textContent = list.length ? `${list.length} photo${list.length > 1 ? "s" : ""}` : (card.closest("[data-photocards]") ? "empty" : "");
-        if (list.length) {
+        if (list.length && !card.hasAttribute("data-cover")) {
           const im = new Image(); im.alt = ""; im.src = img(list[0], "c_fill,g_auto,w_640,h_480,f_auto,q_auto");
           im.onload = () => { const art = $(".art", card); art.innerHTML = ""; art.appendChild(im); };
         }
@@ -169,6 +169,9 @@
         // Courses rows from links.csv: own box above Materials (only if any)
         const courses = linksFor(links, "Courses", "Course", "Workshops", "Workshop");
         if (courses.length) $("#materials-box").insertAdjacentHTML("beforebegin", `<div class="panel links" id="courses-box"><h3>Other Courses</h3><ul>${courses.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><span><span class="t">${esc(l.title || host(l.url))}</span><br><span class="host">Course · ${esc(host(l.url))}</span></span></a></li>`).join("")}</ul></div>`);
+        // Materials box: rows with Category "Materials" in links.csv
+        const mats = linksFor(links, "Materials", "Material");
+        if (mats.length) $("#materials-list").innerHTML = mats.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><span><span class="t">${esc(l.title || host(l.url))}</span><br><span class="host">${esc(host(l.url))}</span></span></a></li>`).join("");
         // Artists: one small card each, then photo-only folders flagged home:"artists"
         const sw = ["#c8562a", "#6f7fc0", "#4f6b35", "#a0522d", "#4a3470", "#c9a24a"];
         const cards = linksFor(links, "Artists", "Artist", "Great Artists", "Great Artist").map((l, i) => {

@@ -43,6 +43,7 @@ window.SUNSA = {
   /* ---------------------------------------------------------------
      TECHNICAL — how-to pages for a method (impasto, glazing…).
      Same fields as Studies; notes live in content/<slug>.md,
+     optional cover: picture path for the home-page card (else first Cloudinary photo),
      links.csv uses the title as Category, photos use the tag.
      --------------------------------------------------------------- */
   techniques: [
@@ -51,7 +52,10 @@ window.SUNSA = {
     { slug: "impasto", title: "Impasto", tag: "impasto", pigment: ["#c9a24a", "Yellow Ochre"] },
     { slug: "glazing", title: "Glazing & Washes", tag: "glazing", pigment: ["#4a3470", "Dioxazine Purple"] },
     { slug: "underpainting", title: "Underpainting & Toned Ground", tag: "underpainting", pigment: ["#a0522d", "Burnt Sienna"] },
-    { slug: "impressionism", title: "Impressionism", tag: "impressionism", pigment: ["#6f7fc0", "Cobalt Blue"] }
+    { slug: "impressionism", title: "Impressionism", tag: "impressionism", pigment: ["#6f7fc0", "Cobalt Blue"] },
+    { slug: "drawing", title: "Drawing", tag: "drawing", pigment: ["#3a3a3a", "Graphite"], cover: "assets/techniques/drawing.jpg" },
+    { slug: "top-tips", title: "Top Tips", tag: "top_tips", pigment: ["#1d1d1d", "Ivory Black"], cover: "assets/techniques/top-tips.jpg" },
+    { slug: "oil-painting", title: "Oil Painting Specifically", tag: "oil_painting", pigment: ["#c9a24a", "Yellow Ochre"], cover: "assets/techniques/oil-painting.jpg" }
   ],
 
   /* ---------------------------------------------------------------
