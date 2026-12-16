@@ -169,6 +169,10 @@
         // Courses rows from links.csv: own box above Materials (only if any)
         const courses = linksFor(links, "Courses", "Course", "Workshops", "Workshop");
         if (courses.length) $("#materials-box").insertAdjacentHTML("beforebegin", `<div class="panel links" id="courses-box"><h3>Other Courses</h3><ul>${courses.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><span><span class="t">${esc(l.title || host(l.url))}</span><br><span class="host">Course · ${esc(host(l.url))}</span></span></a></li>`).join("")}</ul></div>`);
+        // To Do box (under Next Up): rows with Category "To Do" in links.csv; hidden when there are none
+        const todo = linksFor(links, "To Do");
+        $("#todo-box").hidden = !todo.length;
+        if (todo.length) renderLinks($("#todo-box"), "To Do", todo);
         // Materials box: rows with Category "Materials" in links.csv
         const mats = linksFor(links, "Materials", "Material");
         if (mats.length) $("#materials-list").innerHTML = mats.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><span><span class="t">${esc(l.title || host(l.url))}</span><br><span class="host">${esc(host(l.url))}</span></span></a></li>`).join("");

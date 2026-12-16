@@ -247,6 +247,11 @@ main > .section-title:first-child{margin-top:48px}
 .next-up .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .next-up .host{font-size:16px;color:var(--muted)}
 
+/* To Do box (home page) — bulleted links */
+#todo-box a{justify-content:flex-start;align-items:baseline}
+#todo-box a::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);transform:translateY(-3px)}
+#todo-box a::after{margin-left:auto}
+
 /* Composition Course box (home page) */
 .links a.course-banner{display:block;padding:0;border-radius:4px;overflow:hidden}
 .links a.course-banner::after{content:none}
