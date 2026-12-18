@@ -106,7 +106,7 @@ window.SUNSA = {
   /* Used only if links.csv can't be read. */
   fallbackLinks: [
     ["https://www.patreon.com/cw/paintwithkevin", "Kevin Hill", "Artists"],
-    ["https://www.michaeljamessmith.com/mjs-tv", "Michael James Smith", "Artists"],
+    ["https://www.patrickokrasinski.com/", "Patrick Okrasinski", "Artists"],
     ["https://www.patreon.com/cw/staycreativepainting", "Ryan O'Rourke", "Artists"],
     ["https://www.patreon.com/cw/johnsilverart", "John Silver", "Artists"],
     ["https://www.youtube.com/@philstarke.artist", "Phil Starke", "Artists"],
