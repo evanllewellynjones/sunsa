@@ -65,6 +65,13 @@
   function getPhotos(tag) {
     if (!configured(C.cloudName)) return Promise.resolve(null);
     if (listCache[tag]) return listCache[tag];
+    // several tags, comma-separated ("next_up, to_do"): merge the lists, drop duplicates
+    const tags = String(tag).split(",").map(t => t.trim()).filter(Boolean);
+    if (tags.length > 1) return (listCache[tag] = Promise.all(tags.map(getPhotos)).then(ls => {
+      const seen = new Set();
+      return ls.flat().filter(p => p && !seen.has(p.public_id) && seen.add(p.public_id))
+        .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+    }));
     return (listCache[tag] = fetch(`https://res.cloudinary.com/${C.cloudName}/image/list/${encodeURIComponent(tag)}.json`)
       .then(r => r.ok ? r.json() : { resources: [] })
       .then(j => (j.resources || []).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))))

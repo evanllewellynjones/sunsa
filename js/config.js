@@ -89,8 +89,8 @@ window.SUNSA = {
   ],
 
   /* NEXT UP — the "to paint next" photo folder shown under Courses on the home page.
-     tag = the Cloudinary TAG on those photos. */
-  nextUp: { slug: "next-up", title: "Next Up", tag: "next_up" },
+     tag = the Cloudinary TAG(s) on those photos — either next_up or to_do works. */
+  nextUp: { slug: "next-up", title: "Next Up", tag: "next_up, to_do" },
 
   /* ---------------------------------------------------------------
      PHOTO-ONLY folders — photos, no notes.
