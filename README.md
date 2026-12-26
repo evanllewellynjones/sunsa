@@ -72,6 +72,8 @@ If a title contains a comma, wrap it in quotes: `"Trees - comma strokes, slow-mo
 |---|---|
 | `edges` `shadows` `human_imagery` `mountains` `beaches` `alleyways` `sky_clouds` `rocks` `trees` `water` `flowers` `portraits` `landscape` | the matching Study + its Photo Folder |
 | `color_work` (Color Harmony) `brown_grey` `muted_colors` `greens` | the matching Color Work page + its Photo Folder |
+| `next_up` or `to_do` | Next Up box on the home page |
+| `paint_done` | Paintings Done box on the home page |
 | `asia_africa` `other_artists` `travel_pics` `treetop_ridge` | Photo Folders only |
 
 Capitals don't matter. Tip: keep one Cloudinary folder per tag, then after uploading select all in the folder → **Tag**.

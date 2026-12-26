@@ -7,7 +7,7 @@
   const qs = new URLSearchParams(location.search);
   const TECH = C.techniques || [];
   const COLOR = C.colorWork || [];
-  const allCats = () => [...C.studies.map(s => ({ ...s, kind: "study" })), ...TECH.map(s => ({ ...s, kind: "study", tech: true })), ...COLOR.map(s => ({ ...s, kind: "study", color: true })), ...(C.nextUp ? [{ ...C.nextUp, kind: "collection" }] : []), ...C.collections.map(s => ({ ...s, kind: "collection" }))];
+  const allCats = () => [...C.studies.map(s => ({ ...s, kind: "study" })), ...TECH.map(s => ({ ...s, kind: "study", tech: true })), ...COLOR.map(s => ({ ...s, kind: "study", color: true })), ...(C.paintDone ? [{ ...C.paintDone, kind: "collection" }] : []), ...(C.nextUp ? [{ ...C.nextUp, kind: "collection" }] : []), ...C.collections.map(s => ({ ...s, kind: "collection" }))];
   const findCat = slug => allCats().find(c => c.slug === slug);
   const configured = v => v && !/^YOUR_/.test(v);
 
@@ -198,17 +198,17 @@
         fillCovers(box);
       });
       $("#studies").innerHTML = C.studies.map(s => cardHTML(s, `topic.html?t=${s.slug}`)).join("");
-      const nu = C.nextUp, box = $("#next-up");
-      if (nu && box) {
+      [[C.nextUp, $("#next-up")], [C.paintDone, $("#paint-done")]].forEach(([nu, box]) => {
+        if (!nu || !box) return;
         box.hidden = false;
-        box.innerHTML = `<h3>${esc(nu.title)}</h3><a class="next-up" href="gallery.html?c=${nu.slug}"><span class="thumb"></span><span><span class="t">Paintings to do</span><br><span class="host" data-n>View photos</span></span></a>`;
+        box.innerHTML = `<h3>${esc(nu.title)}</h3><a class="next-up" href="gallery.html?c=${nu.slug}"><span class="thumb"></span><span><span class="t">${esc(nu.label || nu.title)}</span><br><span class="host" data-n>View photos</span></span></a>`;
         getPhotos(nu.tag).then(list => {
           if (!list || !list.length) { $("[data-n]", box).textContent = "No photos yet"; return; }
           $("[data-n]", box).textContent = `${list.length} photo${list.length > 1 ? "s" : ""}`;
           const im = new Image(); im.alt = ""; im.src = img(list[0], "c_fill,g_auto,w_160,h_160,f_auto,q_auto");
           im.onload = () => $(".thumb", box).appendChild(im);
         });
-      }
+      });
       $("#techniques").innerHTML = TECH.map(s => cardHTML(s, `topic.html?t=${s.slug}`)).join("");
       $("#techniques-section").hidden = !TECH.length;
       $("#colorwork").innerHTML = COLOR.map(s => cardHTML(s, `topic.html?t=${s.slug}`)).join("");
