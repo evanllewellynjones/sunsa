@@ -1,4 +1,21 @@
 <!-- Starter notes — edit freely. -->
+<div class="key-box">
+
+## Keys to Painting Water
+
+- Waves larger in foreground, smaller in back
+- Waves lighter (more color) in foreground, darker in back (creates depth)
+- Water darker value than the sky (creates depth)
+- Create movement with the brushwork
+- Consider what is being reflected in the water
+- Edges are softer than what they are reflecting
+- Mix up 3-4 colors and alternate creating shadows/highlights in water movement
+
+<img src="assets/water/follow-the-flow.png" alt="Follow the flow of the water movement — zigzag brush path over a river painting">
+<img src="assets/water/water-brushwork.png" alt="Rippled green water beside a brush laying in horizontal strokes">
+
+</div>
+
 ## Reflections
 
 - Reflections fall **straight down**, directly beneath the object, regardless of where the light comes from
