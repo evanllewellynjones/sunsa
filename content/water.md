@@ -4,7 +4,7 @@
 ## Keys to Painting Water
 
 - Waves larger in foreground, smaller in back
-- Waves lighter (more color) in foreground, darker in back (creates depth)
+- Wave value varies by scene: often lighter (more color) in foreground and darker in back, which creates depth, especially with dark trees or banks behind. Open water under a bright sky can do the reverse
 - Water darker value than the sky (creates depth)
 - Create movement with the brushwork
 - Consider what is being reflected in the water
@@ -26,7 +26,7 @@
 
 - Water mirrors the sky — check the sky color before mixing water
 - Calm water: smooth blending, soft edges. Moving water: broken strokes, harder edges
-- Water gets lighter toward the horizon (reflecting more sky at a low angle)
+- Value toward the horizon varies: calm, open water often gets lighter (reflecting more sky at a low angle); water backed by trees, hills or banks often gets darker (reflecting them instead). Check your reference
 
 ## Details
 
